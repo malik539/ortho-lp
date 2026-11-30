@@ -32,7 +32,7 @@ export function StickyCta() {
   return (
     <div
       inert={!shown}
-      className={`fixed inset-x-0 bottom-0 z-40 border-t border-line bg-white/95 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur transition-transform duration-300 lg:hidden ${
+      className={`fixed inset-x-0 bottom-0 z-40 border-t border-line bg-white/90 px-4 pt-3 shadow-[0_-12px_30px_-18px_rgb(11_16_32/0.35)] pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur transition-transform duration-300 lg:hidden ${
         shown ? "translate-y-0" : "translate-y-full"
       }`}
     >

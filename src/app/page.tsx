@@ -3,7 +3,6 @@ import {
   Comparison,
   Faq,
   FinalCta,
-  Footer,
   Header,
   Hero,
   Logos,
@@ -54,7 +53,6 @@ export default function Page() {
         <Faq />
         <FinalCta />
       </main>
-      <Footer />
       <StickyCta />
     </BookingProvider>
   );

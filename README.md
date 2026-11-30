@@ -52,10 +52,18 @@ Suggested Meta URL parameters:
 utm_source=facebook&utm_medium=paid&utm_campaign={{campaign.name}}&utm_content={{ad.name}}&campaign_id={{campaign.id}}&adset_id={{adset.id}}&ad_id={{ad.id}}&placement={{placement}}
 ```
 
+## Motion
+
+- Sections ease in the first time they scroll into view (`data-reveal`), numbers count up (`<Count>`), and connector lines draw themselves. All of it is driven from `src/components/scroll-effects.tsx`.
+- Desktop gets inertia scrolling (Lenis). Phones keep native scrolling.
+- Nothing depends on it: with reduced-motion, no JavaScript, or blocked scripts, the page renders fully visible.
+
 ## Where things live
 
 - `src/lib/content.ts` — all copy, stats, case studies, FAQs, form options
 - `src/lib/site.ts` — env-driven settings
 - `src/components/sections.tsx` — page sections, top to bottom
 - `src/components/lead-form.tsx` — the form
+- `src/components/scroll-effects.tsx` — scroll reveals, counters, smooth scrolling
+- `src/app/globals.css` — design tokens, surfaces, button and motion styles
 - `src/app/api/lead/route.ts` — validation, webhook delivery, Conversions API

@@ -180,7 +180,7 @@ export function LeadForm({ location }: { location: string }) {
             <h3
               ref={headingRef}
               tabIndex={-1}
-              className="text-xl font-bold leading-tight outline-none"
+              className="text-lg leading-tight font-bold outline-none sm:text-xl"
             >
               {src ? `Last step, ${firstName} — pick a time.` : `Got it, ${firstName}.`}
             </h3>
@@ -230,7 +230,7 @@ export function LeadForm({ location }: { location: string }) {
         aria-valuenow={step + 1}
       >
         <div
-          className="h-full rounded-full bg-brand transition-[width] duration-300"
+          className="h-full rounded-full bg-brand transition-[width] duration-500 ease-out"
           style={{ width: `${((step + 1) / QUESTION_STEPS) * 100}%` }}
         />
       </div>
@@ -241,7 +241,7 @@ export function LeadForm({ location }: { location: string }) {
             <h3
               ref={headingRef}
               tabIndex={-1}
-              className="text-xl font-bold leading-tight outline-none"
+              className="text-lg leading-tight font-bold outline-none sm:text-xl"
             >
               What kind of practice do you run?
             </h3>
@@ -265,7 +265,7 @@ export function LeadForm({ location }: { location: string }) {
             <h3
               ref={headingRef}
               tabIndex={-1}
-              className="text-xl font-bold leading-tight outline-none"
+              className="text-lg leading-tight font-bold outline-none sm:text-xl"
             >
               What’s your monthly ad budget?
             </h3>
@@ -290,7 +290,7 @@ export function LeadForm({ location }: { location: string }) {
           <h3
             ref={headingRef}
             tabIndex={-1}
-            className="text-xl font-bold leading-tight outline-none"
+            className="text-lg leading-tight font-bold outline-none sm:text-xl"
           >
             Where should we reach you?
           </h3>
@@ -391,12 +391,12 @@ function OptionButton({
       type="button"
       aria-pressed={selected}
       onClick={onClick}
-      className={`group flex min-h-13 cursor-pointer items-center gap-2 rounded-xl border font-semibold transition-colors ${
+      className={`group flex min-h-13 cursor-pointer items-center gap-2 rounded-xl border font-semibold transition-[border-color,background-color,box-shadow,transform] duration-200 active:scale-[0.985] ${
         compact ? "justify-center px-2 text-center text-[0.9375rem]" : "justify-between px-4 text-left text-base"
       } ${
         selected
-          ? "border-brand bg-brand-soft text-brand"
-          : "border-[#c9ced8] bg-white hover:border-brand hover:bg-brand-soft"
+          ? "border-brand bg-brand-soft text-brand shadow-[0_0_0_3px_var(--color-brand-soft)]"
+          : "border-[#c9ced8] bg-white shadow-[0_1px_2px_rgb(11_16_32/0.05)] hover:border-brand hover:bg-brand-soft hover:shadow-[0_0_0_3px_var(--color-brand-soft)]"
       } ${className}`}
     >
       {label}

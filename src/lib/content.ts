@@ -7,7 +7,7 @@ export const CTA_LABEL = "Book a quick strategy call";
 
 export const stats = [
   { value: "90+", label: "practices managed" },
-  { value: "20+ yrs", label: "ortho & dental only" },
+  { value: "20+", label: "years in ortho & dental" },
   { value: "<$100*", label: "target patient CPA" },
 ];
 
@@ -36,24 +36,25 @@ export const leakSteps = [
   },
 ];
 
+/** The first three stages are where a typical agency stops; the rest happen after the click. */
 export const pipeline = [
-  { title: "Paid ads", note: "Meta & Google", target: "CPA <$100" },
-  { title: "Creative & offer", note: "Video hooks, doctor reels", target: "CTR >2.5%" },
-  { title: "Landing pages", note: "Built for one action", target: "Conv. >18%" },
-  { title: "SmileHub CRM", note: "Synced to your pipeline", target: "Instant sync" },
-  { title: "Immediate follow-up", note: "SMS + email", target: "Under 120s" },
-  { title: "Live call center", note: "Dental-trained agents", target: "35–50% booked" },
-  { title: "Appointment booked", note: "Straight into your schedule", target: "Show rate >80%" },
-  { title: "Reporting", note: "Show rates and starts fed back to the ads", target: "Cost per start" },
+  { title: "Paid ads", note: "Meta & Google", metric: "<$100", metricLabel: "target CPA", afterClick: false },
+  { title: "Creative & offer", note: "Video hooks, doctor reels", metric: ">2.5%", metricLabel: "scroll-stop CTR", afterClick: false },
+  { title: "Landing pages", note: "Built for one action", metric: ">18%", metricLabel: "conversion rate", afterClick: false },
+  { title: "SmileHub CRM", note: "Synced to your pipeline", metric: "Instant", metricLabel: "lead sync", afterClick: true },
+  { title: "Immediate follow-up", note: "SMS + email", metric: "<120s", metricLabel: "response time", afterClick: true },
+  { title: "Live call center", note: "Dental-trained agents", metric: "35–50%", metricLabel: "booking rate", afterClick: true },
+  { title: "Appointment booked", note: "Into your schedule", metric: ">80%", metricLabel: "show-up rate", afterClick: true },
+  { title: "Reporting", note: "Starts fed back to the ads", metric: "Per start", metricLabel: "cost tracked", afterClick: true },
 ];
 
-export const speedToLead = [
-  { time: "0:00", title: "Lead captured" },
-  { time: "0:30", title: "Instant SMS goes out" },
-  { time: "< 2:00", title: "Live call from our dental-trained team" },
-  { time: "On the call", title: "Intent & insurance check" },
-  { time: "Done", title: "Booked on your schedule" },
+export const callCenterPoints = [
+  "Trained in dental & orthodontic terminology and objections",
+  "SMS, email and phone follow-up so no lead slips away",
+  "Works with SmileHub and your practice management system",
 ];
+
+export const finalTrust = ["No sales pressure", "Actionable funnel audit", "90+ practice benchmark"];
 
 export const comparison = [
   {

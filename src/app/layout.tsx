@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
+import { ScrollEffects } from "@/components/scroll-effects";
 import { TrackingScripts } from "@/components/tracking-scripts";
 import "./globals.css";
 
@@ -39,11 +40,27 @@ export const viewport: Viewport = {
   themeColor: "#f4f5f7",
 };
 
+/**
+ * Runs before first paint. Marks the document as script-enabled so scroll
+ * reveals may start hidden, and undoes that if the effects never start
+ * (blocked or failed bundle), so content can never stay invisible.
+ */
+const revealGuard = `document.documentElement.classList.add("js");setTimeout(function(){if(!window.__fx)document.documentElement.classList.remove("js")},3000)`;
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${bricolage.variable} ${instrument.variable} antialiased`}>
+    <html
+      lang="en"
+      className={`${bricolage.variable} ${instrument.variable} antialiased`}
+      // The guard script adds a class to <html> before React hydrates.
+      suppressHydrationWarning
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: revealGuard }} />
+      </head>
       <body>
         {children}
+        <ScrollEffects />
         <TrackingScripts />
       </body>
     </html>
