@@ -1,18 +1,5 @@
 import Image, { type StaticImageData } from "next/image";
-import {
-  CalendarCheck,
-  ClipboardCheck,
-  Hourglass,
-  MessageSquareText,
-  MousePointerClick,
-  PhoneCall,
-  PhoneMissed,
-  Quote,
-  ShieldCheck,
-  TrendingDown,
-  UserX,
-  type LucideIcon,
-} from "lucide-react";
+import { CalendarCheck, PhoneCall, Quote, ShieldCheck, type LucideIcon } from "lucide-react";
 import type { CSSProperties } from "react";
 import logo from "@/assets/ortho-logo.png";
 import logoOnDark from "@/assets/ortho-logo-dark.png";
@@ -35,16 +22,18 @@ import {
   comparison,
   faqs,
   finalTrust,
-  leakSteps,
-  pipeline,
   stats,
   testimonials,
 } from "@/lib/content";
 import { site } from "@/lib/site";
 import { CtaButton } from "./booking";
+import { CpaCalculator } from "./cpa-calculator";
 import { FounderVideo } from "./founder-video";
 import { Check, Cross, Plus } from "./icons";
 import { LeadForm } from "./lead-form";
+import { LeadJourney } from "./lead-journey";
+import { LeakDiagram } from "./leak-diagram";
+import { PipelineExplorer } from "./pipeline-explorer";
 import { Count } from "./scroll-effects";
 
 const clients: { src: StaticImageData; name: string }[] = [
@@ -61,17 +50,6 @@ const clients: { src: StaticImageData; name: string }[] = [
   { src: wowSmiles, name: "WOW Smiles" },
   { src: zaidi, name: "Zaidi Orthodontics" },
 ];
-
-const leakIcons: LucideIcon[] = [
-  MousePointerClick,
-  ClipboardCheck,
-  Hourglass,
-  PhoneMissed,
-  UserX,
-  TrendingDown,
-];
-
-const two = (n: number) => String(n + 1).padStart(2, "0");
 
 /** Stagger helper: sets the delay used by `.enter`, `[data-reveal]` and `.draw`. */
 const delay = (ms: number) => ({ "--delay": `${ms}ms` }) as CSSProperties;
@@ -195,13 +173,16 @@ export function Hero() {
 
         <div className="enter lg:self-start" style={delay(300)}>
           <FounderVideo />
-          <dl className="grid grid-cols-3 divide-x divide-line rounded-2xl bg-white/75 py-4 shadow-card outline outline-1 outline-ink/5 backdrop-blur [&:not(:first-child)]:mt-6">
+          <dl
+            data-reveal="fade"
+            className="grid grid-cols-3 divide-x divide-line rounded-2xl bg-white/75 py-4 shadow-card outline outline-1 outline-ink/5 backdrop-blur [&:not(:first-child)]:mt-6"
+          >
             {stats.map((stat) => (
               <div key={stat.label} className="px-3.5 sm:px-6">
                 <dt className="sr-only">{stat.label}</dt>
                 <dd>
                   <span className="block font-display text-[1.625rem] leading-none font-bold tracking-tight sm:text-[2rem]">
-                    {stat.value}
+                    <Count value={stat.value} />
                   </span>
                   <span className="mt-1.5 block text-[0.8125rem] leading-snug text-muted sm:text-sm">
                     {stat.label}
@@ -279,9 +260,28 @@ export function Logos() {
   );
 }
 
-export function Problem() {
+export function Calculator() {
   return (
     <section className="py-16 lg:py-28">
+      <div className="wrap">
+        <div data-reveal className="mx-auto max-w-[46rem] text-center">
+          <p className="eyebrow">Run your numbers</p>
+          <h2 className="h2 mt-4">What is your CPA costing you?</h2>
+          <p className="mt-5 text-lg text-ink-soft">
+            Drag the sliders. Same budget, different cost per patient.
+          </p>
+        </div>
+        <div data-reveal className="mt-10 lg:mt-14">
+          <CpaCalculator />
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function Problem() {
+  return (
+    <section className="bg-paper py-16 lg:py-28">
       <div className="wrap">
         <div data-reveal className="max-w-[46rem]">
           <p className="eyebrow">Where the budget leaks</p>
@@ -294,76 +294,15 @@ export function Problem() {
             click and the front desk.
           </p>
         </div>
-
-        <div
-          data-reveal
-          className="relative mt-10 overflow-hidden rounded-3xl bg-paper outline outline-1 outline-ink/5 lg:mt-14"
-        >
-          <ol className="grid p-6 sm:p-8 lg:grid-cols-6 lg:p-10">
-            {leakSteps.map((step, index) => {
-              const Icon = leakIcons[index];
-              const last = index === leakSteps.length - 1;
-              return (
-                <li
-                  key={step.title}
-                  data-reveal
-                  style={delay(index * 110)}
-                  className="relative grid grid-cols-[3rem_1fr] gap-x-4 pb-7 last:pb-0 lg:block lg:pr-4 lg:pb-0"
-                >
-                  {/* Connector to the next step: vertical on phones, horizontal on desktop. */}
-                  {!last && (
-                    <span
-                      aria-hidden
-                      className={`draw absolute top-12 left-[1.4375rem] h-[calc(100%-3rem)] w-0.5 rounded lg:top-[1.4375rem] lg:left-12 lg:h-0.5 lg:w-[calc(100%-3rem)] ${
-                        step.leak || leakSteps[index + 1].leak ? "bg-leak/35" : "bg-[#c9ced8]"
-                      }`}
-                    />
-                  )}
-                  <span
-                    className={`relative grid size-12 place-items-center rounded-2xl ${
-                      step.leak
-                        ? "bg-leak text-white shadow-[0_10px_24px_-10px_rgb(207_47_29/0.8)]"
-                        : step.end
-                          ? "bg-ink text-white"
-                          : "bg-white text-ink shadow-card outline outline-1 outline-ink/5"
-                    }`}
-                  >
-                    <Icon className="size-5.5" strokeWidth={2} />
-                  </span>
-                  <div className="lg:mt-5">
-                    <p className="flex items-center gap-2 text-[0.8125rem] font-semibold text-muted">
-                      {two(index)}
-                      {step.leak && (
-                        <span className="rounded-md bg-leak-soft px-1.5 py-0.5 text-[0.6875rem] font-bold tracking-wider text-leak uppercase">
-                          Leak
-                        </span>
-                      )}
-                    </p>
-                    <h3 className="mt-1 text-lg leading-snug font-bold">{step.title}</h3>
-                    <p className="mt-1 text-[0.9375rem] leading-snug text-muted">{step.note}</p>
-                  </div>
-                </li>
-              );
-            })}
-          </ol>
-          <p className="flex items-center gap-3 border-t border-ink/5 bg-white px-6 py-5 font-display text-lg leading-snug font-bold tracking-tight sm:px-8 lg:px-10 lg:text-xl">
-            <span className="grid size-8 shrink-0 place-items-center rounded-full bg-brand text-white">
-              <Check className="size-4" />
-            </span>
-            We bridge the gap between ad clicks and booked chairs.
-          </p>
-        </div>
+        <LeakDiagram />
       </div>
     </section>
   );
 }
 
 export function Pipeline() {
-  const before = pipeline.filter((stage) => !stage.afterClick);
-  const after = pipeline.filter((stage) => stage.afterClick);
-
   return (
-    <section id="how" className="scroll-mt-16 bg-paper py-16 lg:py-28">
+    <section id="how" className="scroll-mt-16 py-16 lg:py-28">
       <div className="wrap">
         <div data-reveal className="mx-auto max-w-[46rem] text-center">
           <p className="eyebrow">What we run</p>
@@ -371,47 +310,11 @@ export function Pipeline() {
             We don’t just run your ads. We run what happens after the click.
           </h2>
           <p className="mt-5 text-lg text-ink-soft">
-            Eight stages, one team accountable for all of them.
+            Eight stages, one team accountable for all of them. Tap a stage to see it.
           </p>
         </div>
 
-        <div className="mt-12 lg:mt-16">
-          <p data-reveal className="mb-3 text-sm font-semibold text-muted">
-            Where most agencies stop
-          </p>
-          <ol className="grid gap-2.5 lg:grid-cols-3 lg:gap-3">
-            {before.map((stage, index) => (
-              <StageCard key={stage.title} stage={stage} number={index} order={index} />
-            ))}
-          </ol>
-
-          <div
-            data-reveal
-            className="relative mt-4 overflow-hidden rounded-3xl bg-brand p-3 shadow-[0_30px_70px_-30px_rgb(28_43_248/0.7)] sm:p-4"
-          >
-            <div
-              aria-hidden
-              className="absolute -top-24 right-0 size-80 rounded-full bg-white/20 blur-3xl"
-            />
-            <p className="relative mb-3 flex items-center gap-2 px-1 pt-1 text-sm font-semibold text-white">
-              <span className="grid size-6 place-items-center rounded-full bg-white text-brand">
-                <MousePointerClick className="size-3.5" strokeWidth={2.5} />
-              </span>
-              After the click: where we keep going
-            </p>
-            <ol start={before.length + 1} className="relative grid gap-2.5 lg:grid-cols-5 lg:gap-3">
-              {after.map((stage, index) => (
-                <StageCard
-                  key={stage.title}
-                  stage={stage}
-                  number={before.length + index}
-                  order={index}
-                  onBrand
-                />
-              ))}
-            </ol>
-          </div>
-        </div>
+        <PipelineExplorer />
 
         <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-sm text-muted">
@@ -421,61 +324,6 @@ export function Pipeline() {
         </div>
       </div>
     </section>
-  );
-}
-
-function StageCard({
-  stage,
-  number,
-  order,
-  onBrand = false,
-}: {
-  stage: (typeof pipeline)[number];
-  number: number;
-  /** Position within its row, for the reveal stagger. */
-  order: number;
-  onBrand?: boolean;
-}) {
-  return (
-    <li
-      data-reveal
-      style={delay(order * 90)}
-      className={`flex items-center justify-between gap-4 rounded-2xl px-4 py-3.5 sm:p-5 lg:block lg:p-6 ${
-        onBrand
-          ? "bg-white/[0.12] text-white outline outline-1 outline-white/20 backdrop-blur-sm"
-          : "card"
-      }`}
-    >
-      <div>
-        <p
-          className={`text-[0.8125rem] font-semibold ${onBrand ? "text-white/65" : "text-muted"}`}
-        >
-          {two(number)}
-        </p>
-        <h3 className="mt-0.5 text-lg leading-snug font-bold">{stage.title}</h3>
-        <p className={`text-[0.9375rem] leading-snug ${onBrand ? "text-white/75" : "text-muted"}`}>
-          {stage.note}
-        </p>
-      </div>
-      <p
-        className={`shrink-0 text-right lg:mt-6 lg:border-t lg:pt-4 lg:text-left ${
-          onBrand ? "lg:border-white/20" : "lg:border-line"
-        }`}
-      >
-        <span
-          className={`block font-display text-2xl leading-none font-bold tracking-tight whitespace-nowrap lg:text-[1.75rem] ${
-            onBrand ? "" : "text-brand"
-          }`}
-        >
-          {stage.metric}
-        </span>
-        <span
-          className={`mt-1 block text-[0.8125rem] font-medium ${onBrand ? "text-white/70" : "text-muted"}`}
-        >
-          {stage.metricLabel}
-        </span>
-      </p>
-    </li>
   );
 }
 
@@ -504,107 +352,9 @@ export function SpeedToLead() {
           <CtaButton location="speed_to_lead" className="mt-9 max-lg:hidden" />
         </div>
 
-        {/* Illustrated lead journey: each step lands in sequence as the phone scrolls into view. */}
-        <div data-reveal="scale" className="relative mx-auto w-full max-w-[22rem]">
-          <div
-            aria-hidden
-            className="absolute -inset-8 -z-10 rounded-full bg-brand/40 blur-3xl"
-          />
-          <div className="rounded-[2.5rem] bg-white/10 p-2.5 shadow-[0_40px_80px_-30px_rgb(0_0_0/0.8)] outline outline-1 outline-white/20 backdrop-blur">
-            <div className="rounded-[2rem] bg-[#0d1330] p-4 pb-5">
-              <div className="mb-4 flex items-center justify-between px-1 text-xs font-semibold text-white/60">
-                <span>Speed-to-lead</span>
-                <span className="flex items-center gap-1.5 text-emerald-300">
-                  <span className="size-2 animate-ping-soft rounded-full bg-emerald-400" />
-                  Live
-                </span>
-              </div>
-              <ol className="grid gap-3">
-                <JourneyStep time="0:00" order={0} icon={ClipboardCheck} title="New lead captured">
-                  Form submitted on your landing page
-                </JourneyStep>
-                <JourneyStep time="0:30" order={1} icon={MessageSquareText} title="Instant SMS sent">
-                  “Thanks for reaching out! We’ll call you in the next couple of minutes.”
-                </JourneyStep>
-                <JourneyStep
-                  time="< 2:00"
-                  order={2}
-                  icon={PhoneCall}
-                  title="Live call from our team"
-                  tone="call"
-                >
-                  Intent &amp; insurance check
-                </JourneyStep>
-                <JourneyStep
-                  time="Done"
-                  order={3}
-                  icon={CalendarCheck}
-                  title="Consultation booked"
-                  tone="booked"
-                >
-                  Synced to your schedule
-                </JourneyStep>
-              </ol>
-            </div>
-          </div>
-          <p className="mt-4 text-center text-xs text-white/45">Illustrative lead journey</p>
-        </div>
+        <LeadJourney />
       </div>
     </section>
-  );
-}
-
-function JourneyStep({
-  time,
-  order,
-  icon: Icon,
-  title,
-  tone = "default",
-  children,
-}: {
-  time: string;
-  order: number;
-  icon: LucideIcon;
-  title: string;
-  tone?: "default" | "call" | "booked";
-  children: React.ReactNode;
-}) {
-  const booked = tone === "booked";
-  return (
-    <li
-      data-reveal="left"
-      style={delay(350 + order * 480)}
-      className={`flex gap-3 rounded-2xl p-3 ${
-        booked ? "bg-white text-ink" : "bg-white/[0.08] outline outline-1 outline-white/10"
-      }`}
-    >
-      <span
-        className={`grid size-9 shrink-0 place-items-center rounded-xl ${
-          booked
-            ? "bg-cta text-cta-ink"
-            : tone === "call"
-              ? "bg-emerald-400/20 text-emerald-300"
-              : "bg-white/10 text-white"
-        }`}
-      >
-        <Icon className="size-4.5" />
-      </span>
-      <span className="min-w-0 flex-1">
-        <span className="flex items-baseline justify-between gap-2">
-          <span className="text-[0.9375rem] leading-tight font-semibold">{title}</span>
-          <span
-            className={`shrink-0 text-xs font-semibold ${booked ? "text-win" : "text-brand-on-dark"}`}
-          >
-            {time}
-          </span>
-        </span>
-        <span
-          className={`mt-0.5 block text-[0.8125rem] leading-snug ${booked ? "text-muted" : "text-white/60"}`}
-        >
-          {children}
-        </span>
-      </span>
-    </li>
   );
 }
 
@@ -701,18 +451,7 @@ export function Results() {
               <p className="mt-3 font-display text-[3.25rem] leading-none font-extrabold tracking-tight lg:mt-4 lg:text-7xl">
                 <Count value={study.after} from={Number.parseInt(study.before.slice(1), 10)} />
               </p>
-              <p className="mt-3 flex items-center gap-2 text-[0.9375rem] text-muted">
-                <span className="grid size-6 place-items-center rounded-full bg-win-soft text-win">
-                  <TrendingDown className="size-3.5" strokeWidth={2.5} />
-                </span>
-                <span>
-                  down from{" "}
-                  <span className="font-semibold text-ink line-through decoration-leak/70">
-                    {study.before}
-                  </span>{" "}
-                  (previous agency)
-                </span>
-              </p>
+              <CpaBars before={study.before} after={study.after} />
               <h3 className="mt-4 border-t border-line pt-4 font-sans text-base leading-snug font-semibold tracking-normal lg:mt-6 lg:pt-5">
                 {study.practice}
                 <span className="font-normal text-muted"> · {study.region}</span>
@@ -763,6 +502,44 @@ export function Results() {
   );
 }
 
+/** Largest "before" CPA across the case studies, so every card shares one scale. */
+const CPA_SCALE = Math.max(...caseStudies.map((study) => Number.parseInt(study.before.slice(1), 10)));
+
+/** Before/after CPA as two bars on a shared scale; they grow in when the card is revealed. */
+function CpaBars({ before, after }: { before: string; after: string }) {
+  const rows = [
+    { label: "Previous agency", value: before, tone: "bg-[#868e9f]" },
+    { label: "Ortho Marketing", value: after, tone: "bg-brand" },
+  ];
+  return (
+    <div className="mt-5 grid gap-2.5">
+      {rows.map((row) => (
+        <div
+          key={row.label}
+          tabIndex={0}
+          className="group/bar relative grid grid-cols-[7.25rem_1fr] items-center gap-2 rounded-md py-0.5 outline-offset-4"
+        >
+          <span className="text-[0.8125rem] font-medium text-muted">{row.label}</span>
+          <span className="flex items-center gap-2">
+            <span
+              className={`bar bar-grow group-hover/bar:brightness-110 ${row.tone}`}
+              style={{ width: `${(Number.parseInt(row.value.slice(1), 10) / CPA_SCALE) * 72}%` }}
+            />
+            <span className="text-sm font-semibold">{row.value}</span>
+          </span>
+          <span
+            role="tooltip"
+            className="pointer-events-none absolute -top-9 left-0 z-10 rounded-lg bg-ink px-2.5 py-1.5 text-xs whitespace-nowrap text-white opacity-0 shadow-lg transition-opacity duration-150 group-hover/bar:opacity-100 group-focus-visible/bar:opacity-100"
+          >
+            <strong className="font-semibold">{row.value}</strong>{" "}
+            <span className="text-white/70">CPA · {row.label}</span>
+          </span>
+        </div>
+      ))}
+    </div>
+  );
+}
+
 export function StrategyCall() {
   return (
     <section className="py-16 lg:py-28">
@@ -805,12 +582,22 @@ export function StrategyCall() {
             “Send me your CPA and I’ll tell you exactly what’s wrong with your ads.”
           </blockquote>
           <figcaption className="mt-7 flex items-center gap-3.5 border-t border-white/15 pt-6">
-            <span
-              aria-hidden
-              className="grid size-12 shrink-0 place-items-center rounded-full bg-white font-display text-lg font-bold text-brand"
-            >
-              DS
-            </span>
+            {site.founderPhotoUrl ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                src={site.founderPhotoUrl}
+                alt="Dean Steinman"
+                loading="lazy"
+                className="size-14 shrink-0 rounded-full object-cover outline outline-2 outline-white/30"
+              />
+            ) : (
+              <span
+                aria-hidden
+                className="grid size-12 shrink-0 place-items-center rounded-full bg-white font-display text-lg font-bold text-brand"
+              >
+                DS
+              </span>
+            )}
             <span>
               <span className="block font-semibold">Dean Steinman</span>
               <span className="block text-sm text-white/65">

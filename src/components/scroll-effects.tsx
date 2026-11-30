@@ -38,6 +38,11 @@ function countUp(element: HTMLElement) {
  *  - `[data-count]` numbers count up when revealed
  *  - `[data-header]` gets `data-scrolled` once the page leaves the top
  *  - inertia scrolling (Lenis) on devices with a mouse or trackpad
+ *
+ * Render it as the LAST child of the page, not in the layout: its effect then
+ * runs only after the page content has hydrated, so nothing here touches markup
+ * React is still claiming. A MutationObserver also picks up any element React
+ * swaps in later, so a re-render can never leave a section stuck invisible.
  */
 export function ScrollEffects() {
   useEffect(() => {
@@ -62,7 +67,20 @@ export function ScrollEffects() {
       },
       { threshold: 0.12, rootMargin: "0px 0px -6% 0px" },
     );
-    document.querySelectorAll("[data-reveal]").forEach((element) => revealer.observe(element));
+    const watch = (root: ParentNode) =>
+      root.querySelectorAll("[data-reveal]:not(.is-in)").forEach((element) => revealer.observe(element));
+    watch(document);
+
+    const additions = new MutationObserver((records) => {
+      for (const record of records) {
+        record.addedNodes.forEach((node) => {
+          if (!(node instanceof HTMLElement)) return;
+          if (node.matches("[data-reveal]:not(.is-in)")) revealer.observe(node);
+          watch(node);
+        });
+      }
+    });
+    additions.observe(document.body, { childList: true, subtree: true });
 
     const header = document.querySelector("[data-header]");
     const onScroll = () => header?.toggleAttribute("data-scrolled", window.scrollY > 8);
@@ -83,6 +101,7 @@ export function ScrollEffects() {
     return () => {
       cancelled = true;
       revealer.disconnect();
+      additions.disconnect();
       window.removeEventListener("scroll", onScroll);
       destroyLenis?.();
     };
@@ -96,7 +115,8 @@ export function Count({ value, from }: { value: string; from?: number }) {
   return (
     <>
       <span className="sr-only">{value}</span>
-      <span aria-hidden data-count data-count-from={from}>
+      {/* The count-up rewrites this text outside React, so React must not reconcile it. */}
+      <span aria-hidden data-count data-count-from={from} suppressHydrationWarning>
         {value}
       </span>
     </>

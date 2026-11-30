@@ -27,6 +27,9 @@ export const site = {
   founderVideoUrl: process.env.NEXT_PUBLIC_FOUNDER_VIDEO_URL ?? "",
   founderVideoPoster: process.env.NEXT_PUBLIC_FOUNDER_VIDEO_POSTER ?? "",
 
+  /** Photo of the founder for the quote card. A "DS" monogram shows when empty. */
+  founderPhotoUrl: process.env.NEXT_PUBLIC_FOUNDER_PHOTO_URL ?? "",
+
   privacyUrl:
     process.env.NEXT_PUBLIC_PRIVACY_URL ??
     "https://orthomarketing.com/privacy-policy/",

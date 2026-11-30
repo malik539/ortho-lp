@@ -26,7 +26,7 @@ Set these in the host's environment variables (template in `.env.example`), then
 | `META_CAPI_ACCESS_TOKEN` | Sends each `Lead` through the Conversions API too, deduplicated with the pixel by event ID. |
 | `NEXT_PUBLIC_CALENDAR_URL` | Shows your booking calendar as the last step of the form. |
 
-Optional: `NEXT_PUBLIC_GTM_ID`, `NEXT_PUBLIC_FOUNDER_VIDEO_URL`, `NEXT_PUBLIC_FOUNDER_VIDEO_POSTER`, `NEXT_PUBLIC_PRIVACY_URL`, `META_CAPI_TEST_EVENT_CODE`, `META_GRAPH_VERSION`.
+Optional: `NEXT_PUBLIC_GTM_ID`, `NEXT_PUBLIC_FOUNDER_VIDEO_URL`, `NEXT_PUBLIC_FOUNDER_VIDEO_POSTER`, `NEXT_PUBLIC_FOUNDER_PHOTO_URL`, `NEXT_PUBLIC_PRIVACY_URL`, `META_CAPI_TEST_EVENT_CODE`, `META_GRAPH_VERSION`.
 
 ## Events
 
@@ -41,10 +41,14 @@ Every event goes to the GTM `dataLayer` and to the pixel.
 | `Lead` | Lead accepted by the server (also sent via CAPI) | standard — optimise campaigns for this |
 | `Schedule` | Calendly reports a completed booking | standard |
 | `VideoPlay` | Founder video started | custom |
+| `CalculatorUse` | First slider move in the CPA calculator | custom |
+| `PipelineExplore` | First stage picked in the pipeline explorer | custom |
+| `LeakDiagramToggle` | First switch of the before/after diagram | custom |
+| `LeadJourneyReplay` | First replay of the phone walkthrough | custom |
 
 ## Lead payload
 
-`POST LEAD_WEBHOOK_URL` receives JSON: `firstName`, `lastName`, `fullName`, `practiceName`, `email`, `phone`, `practiceType` (`orthodontist` / `dentist` / `both`), `monthlyAdSpend`, `formLocation`, `eventId`, `submittedAt`, plus whatever ad attribution was on the landing URL (`utm_*`, `fbclid`, `gclid`, `campaign_id`, `adset_id`, `ad_id`, `placement`), `fbp`, `fbc`, `landing_url`, `referrer`, `page_url`.
+`POST LEAD_WEBHOOK_URL` receives JSON: `firstName`, `lastName`, `fullName`, `practiceName`, `email`, `phone`, `practiceType` (`orthodontist` / `dentist` / `both`), `monthlyAdSpend`, `formLocation`, `eventId`, `submittedAt`, plus whatever ad attribution was on the landing URL (`utm_*`, `fbclid`, `gclid`, `campaign_id`, `adset_id`, `ad_id`, `placement`), `fbp`, `fbc`, `landing_url`, `referrer`, `page_url`. If the visitor used the calculator, `calc_monthly_spend` and `calc_current_cpa` carry the numbers they entered.
 
 Suggested Meta URL parameters:
 
@@ -64,6 +68,7 @@ utm_source=facebook&utm_medium=paid&utm_campaign={{campaign.name}}&utm_content={
 - `src/lib/site.ts` — env-driven settings
 - `src/components/sections.tsx` — page sections, top to bottom
 - `src/components/lead-form.tsx` — the form
+- `src/components/cpa-calculator.tsx`, `pipeline-explorer.tsx`, `leak-diagram.tsx`, `lead-journey.tsx` — the interactive sections
 - `src/components/scroll-effects.tsx` — scroll reveals, counters, smooth scrolling
 - `src/app/globals.css` — design tokens, surfaces, button and motion styles
 - `src/app/api/lead/route.ts` — validation, webhook delivery, Conversions API

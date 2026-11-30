@@ -79,6 +79,22 @@ export function captureAttribution(): void {
   }
 }
 
+/** Answers given in on-page tools (e.g. the CPA calculator), sent along with the lead. */
+const leadContext: Record<string, string> = {};
+
+export function setLeadContext(values: Record<string, string | number>): void {
+  for (const [key, value] of Object.entries(values)) leadContext[key] = String(value);
+}
+
+/** Fires a custom engagement event the first time `key` is seen, and never again. */
+const seen = new Set<string>();
+
+export function trackOnce(key: string, params: Params = {}): void {
+  if (seen.has(key)) return;
+  seen.add(key);
+  track(key, params);
+}
+
 /** Attribution for the lead payload, including Meta's browser ids for CAPI matching. */
 export function getAttribution(): Record<string, string> {
   const { fbclid_at: clickTime, ...stored } = readStore();
@@ -90,6 +106,7 @@ export function getAttribution(): Record<string, string> {
 
   return {
     ...stored,
+    ...leadContext,
     ...(fbp ? { fbp } : {}),
     ...(fbc ? { fbc } : {}),
     page_url: window.location.href,

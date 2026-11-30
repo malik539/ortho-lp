@@ -1,5 +1,6 @@
 import { BookingProvider } from "@/components/booking";
 import {
+  Calculator,
   Comparison,
   Faq,
   FinalCta,
@@ -12,6 +13,7 @@ import {
   SpeedToLead,
   StrategyCall,
 } from "@/components/sections";
+import { ScrollEffects } from "@/components/scroll-effects";
 import { StickyCta } from "@/components/sticky-cta";
 import { site } from "@/lib/site";
 
@@ -41,9 +43,10 @@ export default function Page() {
         )
       )}
       <Header />
-      <main>
+      <main className="overflow-x-clip">
         <Hero />
         <Logos />
+        <Calculator />
         <Problem />
         <Pipeline />
         <SpeedToLead />
@@ -54,6 +57,8 @@ export default function Page() {
         <FinalCta />
       </main>
       <StickyCta />
+      {/* Last on purpose: starts scroll effects only after everything above has hydrated. */}
+      <ScrollEffects />
     </BookingProvider>
   );
 }

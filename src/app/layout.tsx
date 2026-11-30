@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
-import { ScrollEffects } from "@/components/scroll-effects";
 import { TrackingScripts } from "@/components/tracking-scripts";
 import "./globals.css";
 
@@ -60,7 +59,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       </head>
       <body>
         {children}
-        <ScrollEffects />
         <TrackingScripts />
       </body>
     </html>

@@ -11,41 +11,46 @@ export const stats = [
   { value: "<$100*", label: "target patient CPA" },
 ];
 
+/**
+ * The journey of one lead. `fix` is what the same step looks like once the
+ * whole system is managed; the diagram lets visitors flip between the two.
+ */
 export const leakSteps = [
   { title: "Ad click", note: "A parent taps your ad." },
   { title: "Form submitted", note: "Name and phone come in." },
   {
     title: "Slow follow-up",
     note: "Hours pass before the front desk sees it.",
-    leak: true,
+    fix: { title: "Instant follow-up", note: "SMS and email go out within 30 seconds." },
   },
   {
     title: "Missed call",
     note: "The desk calls back between in-office patients.",
-    leak: true,
+    fix: { title: "Live call", note: "Our team dials the lead within 2 minutes." },
   },
   {
     title: "No-show",
     note: "The lead cools off and books a competitor.",
-    leak: true,
+    fix: { title: "Booked & reminded", note: "Straight into your schedule, with reminders." },
   },
   {
     title: "“Bad leads”",
     note: "The agency blames quality. You blame the agency.",
+    fix: { title: "Booked patients", note: "Show rates and starts feed back into the ads." },
     end: true,
   },
 ];
 
 /** The first three stages are where a typical agency stops; the rest happen after the click. */
 export const pipeline = [
-  { title: "Paid ads", note: "Meta & Google", metric: "<$100", metricLabel: "target CPA", afterClick: false },
-  { title: "Creative & offer", note: "Video hooks, doctor reels", metric: ">2.5%", metricLabel: "scroll-stop CTR", afterClick: false },
-  { title: "Landing pages", note: "Built for one action", metric: ">18%", metricLabel: "conversion rate", afterClick: false },
-  { title: "SmileHub CRM", note: "Synced to your pipeline", metric: "Instant", metricLabel: "lead sync", afterClick: true },
-  { title: "Immediate follow-up", note: "SMS + email", metric: "<120s", metricLabel: "response time", afterClick: true },
-  { title: "Live call center", note: "Dental-trained agents", metric: "35–50%", metricLabel: "booking rate", afterClick: true },
-  { title: "Appointment booked", note: "Into your schedule", metric: ">80%", metricLabel: "show-up rate", afterClick: true },
-  { title: "Reporting", note: "Starts fed back to the ads", metric: "Per start", metricLabel: "cost tracked", afterClick: true },
+  { title: "Paid ads", detail: "High-intent parents, teens and adults looking for braces, aligners and dental care in your area.", note: "Meta & Google", metric: "<$100", metricLabel: "target CPA", afterClick: false },
+  { title: "Creative & offer", detail: "Video hooks, doctor reels, before/after ads and consultation offers that stop the scroll.", note: "Video hooks, doctor reels", metric: ">2.5%", metricLabel: "scroll-stop CTR", afterClick: false },
+  { title: "Landing pages", detail: "Mobile-first, fast, distraction-free pages built for one action: booking a consultation.", note: "Built for one action", metric: ">18%", metricLabel: "conversion rate", afterClick: false },
+  { title: "SmileHub CRM", detail: "Our lead-automation CRM, synced with your practice management software and pipeline.", note: "Synced to your pipeline", metric: "Instant", metricLabel: "lead sync", afterClick: true },
+  { title: "Immediate follow-up", detail: "Automated SMS and email inside 2 minutes, before a lead looks at another practice.", note: "SMS + email", metric: "<120s", metricLabel: "response time", afterClick: true },
+  { title: "Live call center", detail: "Our in-house, dental-trained team calls new leads, qualifies them and handles objections live.", note: "Dental-trained agents", metric: "35–50%", metricLabel: "booking rate", afterClick: true },
+  { title: "Appointment booked", detail: "Consultations confirmed and slotted into your schedule, with automated reminders.", note: "Into your schedule", metric: ">80%", metricLabel: "show-up rate", afterClick: true },
+  { title: "Reporting", detail: "Show rates and patient starts tracked back into the ad platforms to bring CPA down.", note: "Starts fed back to the ads", metric: "Per start", metricLabel: "cost tracked", afterClick: true },
 ];
 
 export const callCenterPoints = [
