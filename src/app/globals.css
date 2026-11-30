@@ -1,0 +1,175 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-instrument), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+
+  --color-ink: #0b1020;
+  --color-ink-soft: #2b3245;
+  --color-muted: #5c6577;
+  --color-line: #e2e5eb;
+  --color-paper: #f4f5f7;
+
+  /* Brand blue, sampled from the logo. */
+  --color-brand: #1c2bf8;
+  --color-brand-soft: #eceeff;
+  --color-brand-on-dark: #9aa3ff;
+
+  /* Orange is reserved for the one action on the page. */
+  --color-cta: #ff7a1a;
+  --color-cta-hover: #ff8d3a;
+  --color-cta-ink: #1f0f00;
+
+  --color-leak: #cf2f1d;
+  --color-leak-soft: #fdecea;
+  --color-win: #0a7d51;
+
+  --animate-marquee: marquee 38s linear infinite;
+
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background: #fff;
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 2px;
+  }
+
+  /* Lock the page behind the booking dialog. */
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+}
+
+@layer components {
+  .wrap {
+    width: 100%;
+    max-width: 70rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+
+  .eyebrow {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-brand);
+  }
+
+  .h2 {
+    font-size: clamp(1.75rem, 1.15rem + 2.6vw, 2.75rem);
+    font-weight: 700;
+    line-height: 1.06;
+  }
+
+  .btn-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.625rem;
+    min-height: 3.25rem;
+    padding: 0.875rem 1.5rem;
+    border-radius: 0.75rem;
+    background: var(--color-cta);
+    color: var(--color-cta-ink);
+    font-weight: 700;
+    font-size: 1.0625rem;
+    line-height: 1.2;
+    text-align: center;
+    cursor: pointer;
+    transition:
+      background-color 0.15s ease,
+      transform 0.15s ease;
+  }
+
+  .btn-cta:hover {
+    background: var(--color-cta-hover);
+  }
+
+  .btn-cta:active {
+    transform: translateY(1px);
+  }
+
+  .btn-cta:disabled {
+    opacity: 0.7;
+    cursor: progress;
+  }
+
+  .btn-cta svg {
+    transition: transform 0.15s ease;
+  }
+
+  .btn-cta:hover svg {
+    transform: translateX(3px);
+  }
+
+  .field {
+    display: block;
+    width: 100%;
+    min-height: 3rem;
+    padding: 0.75rem 0.875rem;
+    border: 1px solid #c9ced8;
+    border-radius: 0.625rem;
+    background: #fff;
+    color: var(--color-ink);
+    /* 16px keeps iOS from zooming the page on focus. */
+    font-size: 1rem;
+    line-height: 1.4;
+  }
+
+  .field::placeholder {
+    color: #99a1b0;
+  }
+
+  .field:focus {
+    border-color: var(--color-brand);
+    outline: 3px solid var(--color-brand-soft);
+    outline-offset: 0;
+  }
+
+  .field[aria-invalid="true"] {
+    border-color: var(--color-leak);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
