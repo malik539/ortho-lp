@@ -23,7 +23,6 @@ import {
   faqs,
   finalTrust,
   stats,
-  testimonials,
 } from "@/lib/content";
 import { site } from "@/lib/site";
 import { CtaButton } from "./booking";
@@ -34,6 +33,7 @@ import { LeadForm } from "./lead-form";
 import { LeadJourney } from "./lead-journey";
 import { LeakDiagram } from "./leak-diagram";
 import { PipelineExplorer } from "./pipeline-explorer";
+import { ReviewsTicker } from "./reviews-ticker";
 import { Count } from "./scroll-effects";
 
 const clients: { src: StaticImageData; name: string }[] = [
@@ -461,31 +461,12 @@ export function Results() {
           ))}
         </ul>
 
-        {/* Swipeable on phones, three across on desktop. */}
-        <ul
-          data-reveal
-          className="-mx-5 mt-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-3 [scrollbar-width:none] lg:mx-0 lg:mt-5 lg:grid lg:grid-cols-3 lg:gap-5 lg:overflow-visible lg:px-0 lg:pb-0"
-        >
-          {testimonials.map((item) => (
-            <li
-              key={item.result}
-              className="card card-hover flex w-[86%] shrink-0 snap-center flex-col p-6 lg:w-auto lg:p-7"
-            >
-              <Quote className="size-7 fill-brand-soft text-brand" />
-              <blockquote className="mt-4 text-lg leading-snug font-medium">
-                “{item.quote}”
-              </blockquote>
-              <div className="mt-auto pt-6">
-                <p className="inline-block rounded-full bg-brand-soft px-3 py-1 text-sm font-semibold text-brand">
-                  {item.result}
-                </p>
-                <p className="mt-3 text-sm font-semibold">{item.who}</p>
-                <p className="text-sm text-muted">{item.where}</p>
-              </div>
-            </li>
-          ))}
-        </ul>
+      </div>
 
+      {/* Full-bleed, so the strip runs edge to edge. */}
+      <ReviewsTicker />
+
+      <div className="wrap">
         <div className="mt-9 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <p className="max-w-[36rem] text-xs text-muted">
             Results vary with geography, market saturation, offer and speed-to-lead. Case studies

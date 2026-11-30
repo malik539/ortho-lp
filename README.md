@@ -26,7 +26,7 @@ Set these in the host's environment variables (template in `.env.example`), then
 | `META_CAPI_ACCESS_TOKEN` | Sends each `Lead` through the Conversions API too, deduplicated with the pixel by event ID. |
 | `NEXT_PUBLIC_CALENDAR_URL` | Shows your booking calendar as the last step of the form. |
 
-Optional: `NEXT_PUBLIC_GTM_ID`, `NEXT_PUBLIC_FOUNDER_VIDEO_URL`, `NEXT_PUBLIC_FOUNDER_VIDEO_POSTER`, `NEXT_PUBLIC_FOUNDER_PHOTO_URL`, `NEXT_PUBLIC_PRIVACY_URL`, `META_CAPI_TEST_EVENT_CODE`, `META_GRAPH_VERSION`.
+Optional: `NEXT_PUBLIC_GTM_ID`, `NEXT_PUBLIC_FOUNDER_VIDEO_URL`, `NEXT_PUBLIC_FOUNDER_VIDEO_POSTER`, `NEXT_PUBLIC_FOUNDER_PHOTO_URL`, `NEXT_PUBLIC_GOOGLE_REVIEWS_URL`, `NEXT_PUBLIC_PRIVACY_URL`, `META_CAPI_TEST_EVENT_CODE`, `META_GRAPH_VERSION`.
 
 ## Events
 

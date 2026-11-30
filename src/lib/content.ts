@@ -116,27 +116,43 @@ export const caseStudies = [
   },
 ];
 
-export const testimonials = [
+/**
+ * Real reviews from Ortho Marketing's Google Business profile, copied word for
+ * word. Keep them verbatim: edited or invented reviews break Meta's ad policies
+ * and FTC endorsement rules.
+ */
+export const googleReviews = [
   {
-    quote:
-      "Ortho Marketing transformed our acquisition. Our front desk doesn’t have to chase cold internet leads anymore.",
-    result: "+35 Invisalign starts / mo",
-    who: "Orthodontic practice partner",
-    where: "Multi-location practice · Dallas, TX",
+    name: "Garen Utudjian",
+    text: "We’ve had a wonderful experience working with Ortho Marketing! A special shout out to Ben Y., our Account Manager, for his outstanding support, professionalism, and dedication. Ben is always helpful, responsive, and full of great ideas. He takes the time to understand our practice’s needs and genuinely cares about helping Eagle Rock Orthodontics grow. We truly appreciate his communication, guidance, and continued support. It’s been a pleasure working with him and the entire Ortho Marketing team. Highly recommend them to any orthodontic practice looking to grow.",
   },
   {
-    quote:
-      "Dean and his team diagnosed our ad account in 15 minutes and fixed what our previous agency struggled with for 6 months.",
-    result: "$74 average new patient CPA",
-    who: "Pediatric & dental specialist",
-    where: "Premier Dental Group · Atlanta, GA",
+    name: "Ashley Smith",
+    text: "Working with Ortho Marketing has been great for our practice! Exam numbers have really picked up at both of our practices since we started working together. They are professional, affordable, and effective. Highly recommended!",
   },
   {
-    quote:
-      "The live call center is the game changer. Leads are booked on our calendar before they even close their browser.",
-    result: "88% consultation show rate",
-    who: "Boutique practice founder",
-    where: "Orthodontic Center · Denver, CO",
+    name: "Dr. Darcy Wakefield",
+    text: "I have been working with Ortho Marketing for a year. I wanted to get my practice marketing and website to a more professional level and they have done that and more. John has been so awesome to work with and is a key member of my dental team. He brings new ideas and changes that have brought lots of new patients to the practice. They have a great team that is in constant communication with my practice and takes so much off my plate. I love that they are a family owned and run business too. I highly recommend them!!",
+  },
+  {
+    name: "Diamond Dental Spa",
+    text: "Ortho marketing has been amazing for us! They really are on top of all of your concerns and don’t sugar coat anything for you. They are very straightforward and responsive. Jeremy has been helping me from day one and has been great to work with. Its very hard to find a marketing company that does not lie and just tell you to spend more and more money on adspend to get results. They really maximize your money.",
+  },
+  {
+    name: "Dr. Scott Schwartz",
+    text: "I’ve been using Ortho Marketing since I bought my business 4 years ago. They have been helpful the whole time and are always doing their best to try and grow my dental practice. Dean, Jeremy, Conor and Cameron are all awesome! I highly recommend them.",
+  },
+  {
+    name: "Eli Halabi DMD",
+    text: "We had excellent experience with Ortho Marketing building our website for our Brooklyn office. Dean takes his work very seriously, and always delivers on what he promises. Ortho Marketing recently built us another website for our Ocean, NJ practice, and things are going very well. Todd who is in charge of our account is always approachable and always has great ideas on how to market the practices better and get more online visibility in a crowded market. Highly recommend this group!",
+  },
+  {
+    name: "Barry Aleo",
+    text: "I recently had the opportunity to collaborate with Dean Steinman and the Ortho Marketing team on a joint video shoot project, and I was thoroughly impressed. Dean’s professionalism, attention to detail, and sincere dedication to showcasing both his clients and their patients in the best possible light truly stood out. I was also highly impressed by the comprehensive marketing solutions Ortho Marketing provides and the tangible results they consistently deliver. I highly recommend working with them!",
+  },
+  {
+    name: "Tom Lien",
+    text: "My experience with Dean and Cassie has been very positive. They helped design a gorgeous website for my offices and implementation was well organized and efficiently managed. Cassie has consistently followed-up to make sure all of our account needs are covered and provides monthly reports on what’s working and what’s not. I am very pleased with the service that they have provided and would recommend them to anyone looking for an awesome marketing team!",
   },
 ];
 
