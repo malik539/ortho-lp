@@ -11,6 +11,10 @@ npm run dev
 
 Production build: `npm run build && npm start`. Deploys to Vercel with no extra config.
 
+## Preview on GitHub Pages
+
+`.github/workflows/pages.yml` publishes a static design preview on every push. It needs **Settings → Pages → Source: GitHub Actions**. The form is a demo there and sends nothing, because Pages cannot run `/api/lead` — run ads only to the Vercel (or other Node) deployment.
+
 ## Before sending traffic
 
 Set these in the host's environment variables (template in `.env.example`), then redeploy:

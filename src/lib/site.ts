@@ -5,6 +5,9 @@
 export const site = {
   name: "Ortho Marketing",
 
+  /** True in the GitHub Pages export, where there is no server to receive leads. */
+  staticPreview: process.env.NEXT_PUBLIC_STATIC_PREVIEW === "true",
+
   /** Meta Pixel ID. Leave empty to ship without the pixel. */
   metaPixelId: process.env.NEXT_PUBLIC_META_PIXEL_ID ?? "",
 

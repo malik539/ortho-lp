@@ -127,18 +127,21 @@ export function LeadForm({ location }: { location: string }) {
     setStatus("sending");
     const eventId = newEventId();
     try {
-      const response = await fetch("/api/lead", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          ...fields,
-          company_website: honeypot,
-          formLocation: location,
-          eventId,
-          attribution: getAttribution(),
-        }),
-      });
-      if (!response.ok) throw new Error(`lead endpoint responded ${response.status}`);
+      // The static preview has no server; walk through the flow without sending anything.
+      if (!site.staticPreview) {
+        const response = await fetch("/api/lead", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            ...fields,
+            company_website: honeypot,
+            formLocation: location,
+            eventId,
+            attribution: getAttribution(),
+          }),
+        });
+        if (!response.ok) throw new Error(`lead endpoint responded ${response.status}`);
+      }
 
       const [firstName, ...rest] = fields.fullName.trim().split(/\s+/);
       identify(site.metaPixelId, {

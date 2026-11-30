@@ -137,6 +137,8 @@ export function Logos() {
                 <Image
                   src={client.src}
                   alt={duplicate ? "" : client.name}
+                  // Tiny files; eager so none pop in blank as the strip scrolls.
+                  loading="eager"
                   className="h-10 w-28 object-contain brightness-[0.8] contrast-125 grayscale"
                 />
               </li>
